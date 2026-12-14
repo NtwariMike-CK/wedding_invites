@@ -1,0 +1,27 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Invitation</title><link rel=stylesheet href=common.css>
+<style>
+body{background:#000}#hero{position:relative;height:100svh;overflow:hidden;background:#000}#st{position:absolute;inset:0;width:100%;height:100%}
+.s1,.s2{position:absolute;left:0;right:0;text-align:center;opacity:0;padding:0 20px}.s1{top:40%;transform:translateY(-50%);animation:in 2.2s 1.2s forwards,out 1.6s 5s forwards}
+.s1 h1{font-size:clamp(52px,15vw,78px);color:#f2c9c0;text-shadow:0 0 18px #e8a49a88}.s1 p{font-size:21px;font-style:italic;margin-top:6px;color:#ead2cc}
+.s2{top:6svh;animation:in 2.4s 7s forwards}.s2 small{font-size:13px;letter-spacing:.3em}.s2 h2{font:400 clamp(38px,11vw,56px)/1.1 'Cormorant Garamond';letter-spacing:.06em;margin:8px 0;color:#f6dfd8}.s2 p{font-size:18px;letter-spacing:.25em}
+@keyframes in{to{opacity:1}}@keyframes out{to{opacity:0}}
+.floor{position:absolute;left:50%;bottom:11svh;width:min(86vw,380px);aspect-ratio:2.1;transform:translateX(-50%);border-radius:50%;border:2px solid #f3b8c6;box-shadow:0 0 30px #f3b8c6aa,inset 0 0 40px #f3b8c655;background:radial-gradient(#f3b8c633,transparent 70%);opacity:0;animation:in 2.5s 8.5s forwards}
+.beam{position:absolute;left:50%;top:22svh;bottom:20svh;width:min(80vw,360px);transform:translateX(-50%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(#f6d4dccc,#f6d4dc10);opacity:0;animation:in 3s 8.2s forwards}
+.ph{position:absolute;left:50%;bottom:16svh;width:min(58vw,250px);aspect-ratio:3/4;transform:translateX(-50%);border-radius:50% 50% 8px 8px/38% 38% 8px 8px;object-fit:cover;box-shadow:0 0 50px #f3b8c677;opacity:0;animation:in 3s 9.2s forwards;filter:contrast(1.05)}
+.bf{position:absolute;width:34px;left:-40px;top:55%;opacity:0;font-size:30px;filter:drop-shadow(0 0 10px #ffd6e0);animation:fly 6s 6s ease-in-out forwards}
+@keyframes fly{0%{opacity:0;left:-10%;top:60%}15%{opacity:1}50%{left:60%;top:40%}100%{opacity:0;left:105%;top:20%}}
+.cue{animation:in 1.5s 12s forwards,bob 2s 12s infinite}
+</style></head><body>
+<div id=hero><canvas id=st></canvas>
+<div class=s1><h1 class=script>You are invited</h1><p>To celebrate our wedding</p></div>
+<div class=bf>🦋</div>
+<div class=s2><small>THE WEDDING OF</small><h2><span data-a></span> &amp; <span data-b></span></h2><p data-date></p></div>
+<div class=beam></div><div class=floor></div><img class=ph data-photo alt="">
+<div class=cue style="opacity:0">Scroll down ↓</div></div>
+<div id=details></div><script src=config.js></script><script src=shared.js></script>
+<script>
+const c=$("#st"),x=c.getContext("2d");let W,H,P;
+function sz(){const r=devicePixelRatio||1;W=c.width=innerWidth*r;H=c.height=innerHeight*r;P=Array.from({length:380},()=>({x:Math.random()*W,y:Math.random()*H,r:(.4+Math.random()*1.6)*r,p:Math.random()*6,s:400+Math.random()*1800}))}
+sz();addEventListener("resize",sz);
+(function f(t){x.clearRect(0,0,W,H);for(const p of P){x.globalAlpha=.15+.85*Math.abs(Math.sin(t/p.s+p.p));x.fillStyle="#fff";x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(f)})(0);
+</script></body></html>
